@@ -1,0 +1,87 @@
+/* --- Escena --- */
+.bday-header { position: absolute; z-index: 50; top: env(safe-area-inset-top); left: 0; padding: 16px; }
+.bday-back {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255, 255, 255, 0.8); cursor: pointer;
+}
+.bday-stage {
+  position: relative; z-index: 10; flex: 1; width: 100%; padding: 56px 24px 16px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+}
+.bday-title { font-size: clamp(26px, 7.4vw, 40px); font-weight: 400; font-style: italic; line-height: 1.2; text-wrap: balance; }
+.bday-hint { max-width: 400px; margin-top: 8px; font-size: 15px; line-height: 1.4; color: rgba(255, 255, 255, 0.8); text-wrap: balance; }
+
+/* --- Rompecabezas --- */
+.puzzle-secret { display: flex; gap: 18px; margin: 12px 0 18px; font-size: 28px; line-height: 1; }
+.puzzle-secret span { color: rgba(255, 255, 255, 0.16); transition: color 0.6s, text-shadow 0.6s; }
+.puzzle-secret span.is-lit { color: #fff; text-shadow: 0 0 16px rgba(var(--color-primary-rgb), 1); }
+.puzzle {
+  position: relative; width: min(82vw, 38dvh, 420px); aspect-ratio: 3 / 4; flex-shrink: 0;
+  border-radius: 14px; background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.1);
+  transition: box-shadow 0.8s;
+}
+.puzzle-piece {
+  position: absolute; padding: 0; border: 1.5px solid rgba(255, 255, 255, 0.75); border-radius: 8px;
+  background-repeat: no-repeat; background-origin: border-box; cursor: grab;
+  touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  transition: left 0.28s ease, top 0.28s ease, transform 0.28s ease, border-color 0.5s, border-radius 0.6s;
+}
+.puzzle-piece.is-selected { z-index: 2; transform: scale(1.07); border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary); }
+.puzzle-piece.is-dragging { z-index: 3; cursor: grabbing; pointer-events: none; transition: none; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5); }
+.puzzle-piece.is-placed { cursor: default; border-color: transparent; border-radius: 0; animation: puzzle-snap 0.5s ease-out; }
+.puzzle-piece:focus-visible { outline: 2px solid #fff; outline-offset: 2px; z-index: 2; }
+.puzzle-peek {
+  position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; object-fit: cover; border-radius: 10px;
+  opacity: 0; pointer-events: none; transition: opacity 0.35s;
+}
+.puzzle-peek.is-visible, .is-celebrating .puzzle-peek { opacity: 1; }
+.is-celebrating .puzzle { box-shadow: 0 0 0 8px #fff, 0 0 70px rgba(var(--color-primary-rgb), 0.75); }
+.bday-actions { display: grid; margin-top: 22px; }
+.bday-actions > * { grid-area: 1 / 1; place-self: center; }
+#puzzle-hint { min-height: 44px; padding: 0 22px; border-radius: var(--radius-full); color: rgba(255, 255, 255, 0.85); font: 500 14px var(--font-display); cursor: pointer; }
+.is-celebrating #puzzle-hint { visibility: hidden; }
+.is-celebrating .bday-hint { display: none; }
+
+@keyframes puzzle-snap {
+  0% { filter: brightness(1.9); }
+  100% { filter: none; }
+}
+
+/* --- Botones --- */
+.bday-cta {
+  min-height: 52px; padding: 0 32px; border: none; border-radius: var(--radius-full);
+  background: var(--color-secondary); color: var(--color-bg-dark);
+  font: 700 16px var(--font-display); cursor: pointer;
+}
+#bday-open-letter { visibility: hidden; opacity: 0; transform: translateY(12px); transition: opacity 0.8s 1.4s, transform 0.8s 1.4s; }
+.is-celebrating #bday-open-letter { visibility: visible; opacity: 1; transform: none; }
+.bday-confetti { position: absolute; top: 45%; left: 50%; width: 8px; height: 14px; border-radius: 2px; z-index: 40; pointer-events: none; }
+
+/* --- Carta --- */
+.bday-letter-overlay {
+  /* el borde deja libre la franja del botón de música mientras se desplaza la carta */
+  position: absolute; inset: 0; border-top: calc(env(safe-area-inset-top) + 66px) solid transparent; z-index: 100; overflow-y: auto; padding: 4px 14px 32px;
+  display: flex; flex-direction: column; align-items: center; gap: 24px; background: rgba(10, 7, 2, 0.88);
+  opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0.5s;
+}
+.bday-letter-overlay.is-open { opacity: 1; visibility: visible; }
+.bday-paper {
+  --line: 32px;
+  width: 100%; max-width: 600px; flex-shrink: 0; padding: var(--line) clamp(22px, 6vw, 48px);
+  /* renglones de cuaderno, alineados con el texto */
+  background: repeating-linear-gradient(transparent 0 calc(var(--line) - 1px), #f3cfd8 calc(var(--line) - 1px) var(--line)) 0 -5px, #fffafa;
+  color: #46283a; border-radius: 4px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  font-family: 'Caveat', cursive; font-size: 24px; line-height: var(--line);
+  transform: translateY(40px) rotate(-1deg); transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.is-open .bday-paper { transform: none; }
+.bday-paper h2 { font-size: 38px; font-weight: 700; line-height: calc(var(--line) * 2); color: #d42a5b; }
+.bday-paper p { margin-bottom: var(--line); }
+.bday-paper p:last-child { margin-bottom: 0; font-weight: 700; color: #d42a5b; }
+.bday-letter-overlay .bday-cta { flex-shrink: 0; }
+
+/* Las partículas globales quedan detrás */
+#birthday-view { z-index: 2; }

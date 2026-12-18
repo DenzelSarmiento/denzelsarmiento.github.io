@@ -1,0 +1,67 @@
+/* ============================================
+   BAÚL — portada, contraseña e interior
+   ============================================ */
+.hearts-bg {
+  --color-primary: #fb7185;
+  --color-primary-rgb: 251, 113, 133;
+  --color-secondary: #fda4af;
+  --color-secondary-rgb: 253, 164, 175;
+  background: radial-gradient(circle at 50% 110%, #6b1a35 0%, #2c0c1a 48%, #10040a 100%);
+}
+
+/* --- Corazón de la portada --- */
+.heart-photo { position: relative; z-index: 10; width: min(320px, 82vw); animation: heart-beat 2.4s ease-in-out infinite; }
+.heart-photo svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 0 28px rgba(var(--color-primary-rgb), 0.55)); }
+.heart-photo.is-opening { animation: heart-open 0.8s ease-in forwards; }
+
+@keyframes heart-beat {
+  0%, 30%, 100% { transform: scale(1); }
+  10% { transform: scale(1.04); }
+  20% { transform: scale(1.01); }
+}
+@keyframes heart-open {
+  to { transform: scale(1.5); opacity: 0; }
+}
+
+/* --- Contraseña --- */
+.gate { position: relative; z-index: 10; flex: 1; width: 100%; padding: 24px; display: flex; flex-direction: column; align-items: center; padding-top: 12vh; text-align: center; }
+.gate-icon { font-size: 52px; color: var(--color-primary); }
+.gate h1 { margin: 16px 0 10px; font-size: 30px; font-weight: 400; font-style: italic; line-height: 1.25; }
+.gate label { font-size: 15px; color: rgba(255, 255, 255, 0.8); }
+#gate-input {
+  width: 210px; height: 64px; margin: 24px 0 32px; padding-left: 0.5em;
+  border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07); color: #fff; caret-color: var(--color-primary);
+  font: 600 30px var(--font-display); letter-spacing: 0.5em; text-align: center;
+}
+#gate-input:focus { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+/* --- Interior --- */
+.baul-header { position: relative; z-index: 50; width: 100%; padding: 24px 24px 8px; text-align: center; }
+.baul-header h1 { font-size: 13px; font-weight: 400; letter-spacing: 0.1em; line-height: 1.4; color: rgba(255, 255, 255, 0.9); text-transform: uppercase; }
+.baul-main { position: relative; z-index: 10; flex: 1; min-height: 0; width: 100%; padding: 8px 16px; display: flex; overflow-y: auto; }
+.baul-grid { width: 100%; max-width: 440px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.baul-card {
+  position: relative; min-width: 0; min-height: 168px; padding: 16px 10px 14px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1); color: #fff; font-family: var(--font-display); text-align: center;
+  cursor: pointer; transition: background 0.3s;
+}
+.baul-card:hover { background: rgba(255, 255, 255, 0.16); }
+.baul-card:focus-visible, #enter-universe-btn:focus-visible, .baul-back:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.baul-card-emoji { font-size: 38px; line-height: 1.2; }
+.baul-card-date { font-size: 15px; font-weight: 700; }
+.baul-card-text { font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, 0.85); text-wrap: balance; }
+.baul-card-countdown { font-size: 13px; font-weight: 600; color: var(--color-secondary); font-variant-numeric: tabular-nums; }
+.baul-card-lock { display: none; position: absolute; top: 9px; right: 9px; font-size: 17px; color: var(--color-secondary); }
+.baul-card.is-locked { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.14); }
+.baul-card.is-locked .baul-card-lock { display: block; }
+.baul-card.is-locked .baul-card-emoji { opacity: 0.6; }
+.baul-card.is-special { border-color: var(--color-secondary); animation: glow 1.6s ease-in-out infinite alternate; }
+.baul-footer { position: relative; z-index: 50; padding: 8px 24px 20px; }
+.baul-back { cursor: pointer; min-height: 44px; padding: 0 24px; border-radius: var(--radius-full); color: rgba(255, 255, 255, 0.85); font: 500 14px var(--font-display); }
+
+@media (prefers-reduced-motion: reduce) {
+  .baul-card.is-special, .heart-photo { animation: none; }
+}
