@@ -3,8 +3,8 @@
  * La carta está cifrada en vault.js; se edita en privado/cartas.js
  */
 export const birthday = {
-  // Mismo instante en todas partes: 00:00 en Perú = 02:00 en Argentina
-  opensAt: new Date('2026-12-19T00:00:00-05:00'),
+  // Ya abierto. Con una fecha futura vuelve a mostrar la cuenta regresiva
+  opensAt: new Date('2026-12-18T00:00:00-05:00'),
 
   // Se encienden a medida que avanza el rompecabezas
   secret: ['T', 'E', 'A', 'M', 'O'],
